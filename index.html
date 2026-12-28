@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badass Games Partner</title>
+<meta name="description" content="Draai The Hunt en de andere spellen van Badass Games exclusief in jouw stad. Wij werven klanten voor je via ons platform. All-in startpakket van €5.950 met alle spellen, materiaal, opleiding en GameApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<meta property="og:title" content="Badass Games Partner">
+<meta property="og:description" content="Start The Hunt en onze andere spellen in jouw stad.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<style>
+/* Layout: veldkaart. Lichte topografische ondergrond, signaaloranje voor actie, stencilachtige koppen, monospace voor coördinaten en cijfers. */
+:root{
+  --paper:#ECEEE3; --card:#F6F7F0; --ink:#1B2317; --muted:#56624F; --line:#C6CCB8;
+  --forest:#2D4A2A; --blaze:#E5531A; --blaze-ink:#FFFFFF; --contour:rgba(45,74,42,.16); --hl:#F9E3D6;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11170F; --card:#182016; --ink:#E6ECDD; --muted:#9AA690; --line:#2C3727;
+  --forest:#A7C795; --blaze:#FF6A2E; --blaze-ink:#170B04; --contour:rgba(167,199,149,.13); --hl:#3A2216; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11170F; --card:#182016; --ink:#E6ECDD; --muted:#9AA690; --line:#2C3727;
+  --forest:#A7C795; --blaze:#FF6A2E; --blaze-ink:#170B04; --contour:rgba(167,199,149,.13); --hl:#3A2216; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blaze);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.95;letter-spacing:.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800}
+h3{font-size:1.6rem;font-weight:800}
+p{margin:0}
+.lead{font-size:1.2rem;color:var(--muted);max-width:62ch}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blaze);display:flex;gap:.6em;align-items:center}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+section{padding-block:clamp(64px,9vw,112px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:18px;margin-bottom:44px;max-width:780px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.nav{display:flex;gap:20px;margin-left:auto;font-size:.95rem;font-weight:600}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--f-body);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--blaze);background:var(--blaze);color:var(--blaze-ink);padding:.7em 1.2em;border-radius:3px;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.top .btn{padding:.45em .9em;font-size:.92rem}
+@media (max-width:980px){.nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.brand span{font-size:1.2rem}.top .btn{font-size:.82rem;padding:.45em .6em}}
+
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(56px,8vw,96px);border-top:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,9vw,7.2rem);font-weight:900;line-height:.86;margin-block:18px 24px}
+.hero h1 em{font-style:normal;color:var(--blaze)}
+.hero .lead{font-size:1.25rem;color:var(--ink);opacity:.86}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.facts div{padding:14px 14px 0 0;min-width:0}
+.facts b{display:block;font-family:var(--f-display);font-size:2rem;font-weight:800;line-height:1}
+.facts span{font-size:.85rem;color:var(--muted);line-height:1.35;display:block;margin-top:6px}
+.map{position:relative;aspect-ratio:4/5;max-width:100%;border:2px solid var(--ink);background:var(--card);border-radius:4px;overflow:hidden}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:0;right:0;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;display:flex;justify-content:space-between;padding:10px 12px;color:var(--ink);text-transform:uppercase}
+.hud.t{top:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent)}
+.hud.b{bottom:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent)}
+.hud .live{color:var(--blaze);font-weight:700}
+.legend{position:absolute;right:12px;bottom:48px;display:grid;gap:4px;font-family:var(--f-mono);font-size:.7rem;background:var(--card);border:1px solid var(--line);padding:8px 10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.map{aspect-ratio:5/4}.facts{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+
+/* Het spel */
+.game{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.game .points{display:grid;gap:0;border-top:1px solid var(--line)}
+.game .points div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.game .points dt{font-family:var(--f-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding-top:3px}
+.game .points dd{margin:0}
+@media (max-width:860px){.game{grid-template-columns:1fr;gap:32px}.game .points div{grid-template-columns:1fr;gap:4px}}
+
+.trailer{margin-top:48px;position:relative;aspect-ratio:16/9;max-width:100%;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--forest)}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer a.play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-decoration:none;color:var(--paper);font-family:var(--f-display);font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;font-weight:800}
+.trailer a.play span.ic{width:84px;height:84px;border-radius:50%;background:var(--blaze);display:grid;place-content:center}
+.trailer a.play span.ic::before{content:"";border-left:26px solid var(--blaze-ink);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.trailer a.play small{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.1em;opacity:.8}
+
+/* Spellen */
+.games-tbl tbody th{font-family:var(--f-body);font-size:1.05rem;text-transform:none;font-weight:700}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blaze);color:var(--blaze);border-radius:3px;padding:.1em .45em;margin-left:.4em;vertical-align:middle;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.tier.hot{border:2px solid var(--ink)}
+.tier .tag{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blaze)}
+.tier .price{font-family:var(--f-display);font-size:2.4rem;font-weight:800;line-height:1}
+.tier .price small{font-family:var(--f-body);font-size:.9rem;font-weight:500;color:var(--muted);text-transform:none;display:block;margin-top:6px}
+.tier p.g{font-size:.95rem;color:var(--muted)}
+@media (max-width:900px){.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tiers{grid-template-columns:1fr}}
+
+/* Routes */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:32px;display:grid;gap:18px;align-content:start;min-width:0}
+.route .tag{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blaze)}
+.route .price{font-family:var(--f-display);font-size:2.6rem;font-weight:800;line-height:1}
+.route .price small{font-family:var(--f-body);font-size:.95rem;font-weight:500;color:var(--muted);text-transform:none;display:block;margin-top:6px;line-height:1.4}
+.route ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.route li{padding-left:26px;position:relative}
+.route li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--blaze)}
+.route .who{font-size:.95rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:16px}
+@media (max-width:820px){.routes{grid-template-columns:1fr}}
+
+/* Pakketten */
+.tbl-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tbody th{font-family:var(--f-display);font-size:1.5rem;text-transform:uppercase;font-weight:800}
+.prices tbody th{font-family:var(--f-body);font-size:1rem;text-transform:none;font-weight:700}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.strong{font-weight:700}
+.incl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.incl div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line);min-width:0}
+.incl b{display:block;margin-bottom:4px}
+.incl span{color:var(--muted);font-size:.95rem}
+.note{font-size:.88rem;color:var(--muted);margin-top:18px;max-width:80ch}
+@media (max-width:820px){.incl{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.incl{grid-template-columns:1fr}}
+
+/* Verdienen */
+.earn{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.rules{display:grid;gap:20px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.rule .big{font-family:var(--f-display);font-size:2.4rem;font-weight:800;line-height:.9;color:var(--blaze);width:4.4ch}
+.rule p{color:var(--muted)}
+.rule b{color:var(--ink);display:block}
+.calc{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:28px;display:grid;gap:22px;min-width:0}
+.calc h3{font-size:1.9rem}
+.field{display:grid;gap:8px}
+.field label{font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field output{font-family:var(--f-mono);color:var(--blaze);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blaze)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:.4em .8em;border-radius:3px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.ledger{display:grid;font-variant-numeric:tabular-nums}
+.ledger div{display:flex;justify-content:space-between;gap:16px;padding-block:8px;border-bottom:1px dashed var(--line)}
+.ledger div span:last-child{font-family:var(--f-mono)}
+.ledger .total{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:12px;font-weight:700;font-size:1.15rem}
+.payback{background:var(--hl);border-radius:3px;padding:14px 16px;font-weight:600}
+.calc .note{margin-top:0}
+@media (max-width:900px){.earn{grid-template-columns:1fr}}
+
+/* Boeking via Badassgames */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;counter-reset:f;border-top:2px solid var(--ink)}
+.flow li{list-style:none;padding:18px 18px 0 0;counter-increment:f;min-width:0}
+.flow li::before{content:counter(f);font-family:var(--f-mono);font-size:.8rem;color:var(--blaze);display:block;margin-bottom:6px}
+.flow{padding:0;margin-inline:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.split > div{border:1px solid var(--line);border-radius:4px;padding:24px;background:var(--card);display:grid;gap:10px;align-content:start;min-width:0}
+.split ul.plain{margin:0;padding:0;list-style:none;display:grid;gap:8px}.split ul.plain li{padding-left:22px;position:relative}.split ul.plain li::before{content:"";position:absolute;left:0;top:.65em;width:12px;height:2px;background:var(--blaze)}
+.split .k{font-family:var(--f-display);font-size:3rem;font-weight:800;line-height:1}
+@media (max-width:820px){.flow{grid-template-columns:1fr 1fr;row-gap:18px}.split{grid-template-columns:1fr}}
+
+/* Opleiding */
+.train{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.train > div{border-top:4px solid var(--forest);padding-top:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.train .meta{font-family:var(--f-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:820px){.train{grid-template-columns:1fr}}
+
+/* Stappen */
+.steps{display:grid;gap:0;padding:0;margin:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:24px;padding-block:22px;border-bottom:1px solid var(--line);counter-increment:s;align-items:baseline}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-display);font-size:2.6rem;font-weight:800;color:var(--blaze);line-height:1}
+.steps h3{font-size:1.5rem}
+.steps p{color:var(--muted)}
+@media (max-width:760px){.steps li{grid-template-columns:56px 1fr;gap:6px 16px}.steps li p{grid-column:2}}
+
+/* Afspraken */
+.terms{columns:2;column-gap:48px;padding:0;margin:0;list-style:none}
+.terms li{break-inside:avoid;padding:12px 0 12px 30px;position:relative;border-bottom:1px solid var(--line)}
+.terms li::before{content:"";position:absolute;left:0;top:1.05em;width:14px;height:14px;border:2px solid var(--forest);border-radius:50%}
+@media (max-width:760px){.terms{columns:1}}
+
+/* Beurzen */
+.fairs{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.ticket{border:2px dashed var(--ink);border-radius:4px;padding:28px;display:grid;gap:12px;background:var(--card)}
+.ticket .when{font-family:var(--f-mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blaze)}
+@media (max-width:820px){.fairs{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-family:var(--f-mono);font-size:1.4rem;color:var(--blaze)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 20px;color:var(--muted);max-width:70ch}
+
+/* Contact */
+.contact{background:var(--forest);color:var(--paper);border-top:0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact .eyebrow{color:var(--paper);opacity:.85}
+.contact .lead{color:var(--paper);opacity:.85}
+.contact h2{color:var(--paper)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--card);color:var(--ink);padding:28px;border-radius:4px}
+form .full{grid-column:1/-1}
+form label{display:grid;gap:6px;font-weight:600;font-size:.95rem;min-width:0}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:.65em .75em;width:100%}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:var(--blaze);font-weight:600;font-size:.92rem}
+.thanks{grid-column:1/-1;background:var(--hl);padding:16px;border-radius:3px}
+.mail{font-family:var(--f-mono);user-select:all}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){form{grid-template-columns:1fr;padding:20px}}
+
+footer{padding-block:40px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:grid;gap:12px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Badass Games, naar boven">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="var(--blaze)" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="var(--blaze)"/><path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="var(--ink)" stroke-width="3"/></svg>
+      <span>Badass Games</span>
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#het-spel">The Hunt</a>
+      <a href="#spellen">Spellen</a>
+      <a href="#pakketten">Prijzen</a>
+      <a href="#verdienen">Verdienen</a>
+      <a href="#klanten">Klanten</a>
+      <a href="#opleiding">Opleiding</a>
+      <a href="#stappen">Partner worden</a>
+      <a href="#vragen">Vragen</a>
+    </nav>
+    <a class="btn" href="#contact">Informatiepakket</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Partner worden · The Hunt en meer</p>
+      <h1>Claim je stad.<br><em>Start de jacht.</em></h1>
+      <p class="lead">Badass Games zoekt partners die onze spellen in hun eigen stad gaan draaien, te beginnen met The Hunt: een live klopjachtspel voor bedrijfsuitjes, teams en groepen. Jij krijgt je stad exclusief, het materiaal, de app, de opleiding en een spelleider die het eerste weekend naast je staat. Wij werven via ons platform klanten in jouw stad en sturen die naar jou. Daarna betaal je alleen €20 per spelcode: geen abonnement en geen omzetpercentage.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Vraag het informatiepakket aan</a>
+        <a class="btn ghost" href="#verdienen">Reken het zelf uit</a>
+      </div>
+      <div class="facts">
+        <div><b class="num">1 stad</b><span>exclusief voor jou</span></div>
+        <div><b class="num">€5.950</b><span>all-in: alle spellen, materiaal en opleiding</span></div>
+        <div><b class="num">€20</b><span>per spelcode, per groep. Geen abonnement</span></div>
+        <div><b class="num">+ klanten</b><span>die wij via ons platform voor je werven</span></div>
+      </div>
+    </div>
+    <div class="map" aria-label="Illustratie: speelveld met teams en Hunters op een stadskaart">
+      <canvas id="mapc"></canvas>
+      <div class="hud t"><span>Speelveld · jouw stad</span><span class="live">● Live</span></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--forest)"></i>Team</span>
+        <span><i style="background:var(--blaze)"></i>Hunter</span>
+      </div>
+      <div class="hud b"><span>Resterend <b id="clock" class="num">01:12:40</b></span><span>Teams 6 · Hunters 4</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="het-spel">
+  <div class="wrap game">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Het instapspel</p>
+      <h2>The Hunt: een stad vol jagers</h2>
+      <p class="lead">Teams rennen, puzzelen en verstoppen zich door de stad, met Hunters op hun hielen. Het klopjachtgevoel dat mensen van tv kennen, maar dan zelf. Het is een uitje waar collega's het maanden later nog over hebben, en daarom verkoopt het zichzelf.</p>
+    </div>
+    <dl class="points">
+      <div><dt>Spelers</dt><dd>Teams van maximaal 6 personen. Met de 6 rugtassen uit het startpakket speel je met 36 mensen tegelijk; extra tassen bestel je in de partnerwebshop.</dd></div>
+      <div><dt>Techniek</dt><dd>Elk team speelt met de GameApp. De app stuurt het spel, toont opdrachten en houdt bij wie er nog vrij rondloopt.</dd></div>
+      <div><dt>Hunters</dt><dd>Jouw lokale crew speelt de jagers. Spelleiders en Hunters leiden we samen met jou op.</dd></div>
+      <div><dt>Speelveld</dt><dd>Wij maken het speelveld en het draaiboek voor jouw stad. Jij hoeft geen spel te bedenken.</dd></div>
+      <div><dt>Klanten</dt><dd>Bedrijfsuitjes, teambuilding, personeelsfeesten, vriendengroepen en vrijgezellenfeesten.</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <div class="trailer"><iframe src="https://player.vimeo.com/video/1113340430?dnt=1" title="Trailer The Hunt" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<section id="spellen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Alle spellen</p>
+      <h2>Eén platform, zeven spellen</h2>
+      <p class="lead">The Hunt is het bewezen instapspel. Daarnaast kies je de spellen die bij jouw klanten passen: van kinderfeestjes tot teambuilding voor honderden mensen. Alle spellen draaien op dezelfde GameApp.</p>
+    </div>
+    <div class="tbl-wrap games-tbl">
+      <table>
+        <thead><tr><th scope="col">Spel</th><th scope="col">Type</th><th scope="col">Doelgroep</th><th scope="col">Materiaal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Escape Game The Hunt</th><td>Klopjacht met GPS: politie en boefjes</td><td>Teambuilding, groepen</td><td>Rugtas</td></tr>
+          <tr><th scope="row">Detective Game</th><td>GPS-spel met route</td><td>Teams van 6</td><td>Boekje (verbruik)</td></tr>
+          <tr><th scope="row">De 100</th><td>GPS-spel: verzamel precies 100 punten</td><td>Teambuilding, grote groepen, door een hele stad</td><td>Rugtas</td></tr>
+          <tr><th scope="row">Boeven &amp; Speurneuzen</th><td>GPS-spel</td><td>Kinderfeestjes</td><td>Alleen de app</td></tr>
+          <tr><th scope="row">Escape Box</th><td>Fysieke escape box, klein en groot</td><td>2 tot 6 personen</td><td>Box</td></tr>
+          <tr><th scope="row">Nieuw spel voor grote groepen <span class="badge">In ontwikkeling</span></th><td>In de geest van The Hunt</td><td>Hele grote groepen</td><td>Volgt</td></tr>
+          <tr><th scope="row">Hallenspel <span class="badge">In ontwikkeling</span></th><td>20 tafels met puzzels: fysiek, denkwerk en trivia</td><td>Evenementen en bureaus</td><td>Boxen met 20 puzzels</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-head" style="margin:72px 0 24px">
+      <h3 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Ons eigen platform</h3>
+      <p class="lead">Alle spellen draaien op ons eigen GameApp-platform. Daarmee geef je ook een groot evenement met een gerust hart: de app werkt ook bij slecht bereik, en jij houdt alles live in de gaten.</p>
+    </div>
+    <div class="incl" style="margin-top:0">
+      <div><b>Speler-app</b><span>GPS, puzzels, foto- en video-opdrachten. Werkt ook bij slecht bereik.</span></div>
+      <div><b>Spelleider-dashboard</b><span>Volg teams live, stuur hints en toon het scorebord.</span></div>
+      <div><b>Meertalig</b><span>Spellen worden vertaald, zodat je ook internationale groepen kunt bedienen.</span></div>
+      <div><b>Eigen partneraccount</b><span>Je eigen omgeving, met je eigen branding.</span></div>
+      <div><b>Spelcodes en facturatie</b><span>Je spelcodes en betalingen regel je online in je account.</span></div>
+      <div><b>Partnerwebshop</b><span>Extra rugtassen, boekjes, escape boxen en vervangende onderdelen.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Voor wie</p>
+      <h2>Twee manieren om te starten</h2>
+      <p class="lead">Iedereen begint met hetzelfde all-in startpakket. Wat verschilt is hoe je het inzet: als extra product naast je bestaande bureau, of als basis van een nieuw bedrijf.</p>
+    </div>
+    <div class="routes">
+      <article class="route">
+        <p class="tag">Route A · Evenementenbureau</p>
+        <h3>Je hebt al klanten en een team</h3>
+        <p>Je organiseert al uitjes en evenementen. Onze spellen geven je bestaande klanten iets nieuws om te boeken, en je team kan er meteen mee aan de slag. Onze beste partners zijn bureaus die al meerdere spellen hebben. Eén van hen deed eerst alleen pubquizzen en draait nu The Hunt in Amersfoort.</p>
+        <ul>
+          <li>Snel live, met weinig begeleiding</li>
+          <li>Je kiest zelf welke spellen erbij komen, en wanneer</li>
+          <li>Je eigen verkoop, je eigen prijs</li>
+        </ul>
+        <p class="who">Past bij: evenementenbureaus, aanbieders van teamuitjes, escaperooms en activiteitencentra.</p>
+      </article>
+      <article class="route">
+        <p class="tag">Route B · Starter</p>
+        <h3>Je wilt een eigen bedrijf beginnen</h3>
+        <p>Je zoekt een concept dat opvalt en dat je zelf kunt runnen. Je krijgt het hele concept met alle spellen in één keer, en wij brengen via onze site ook klanten naar jouw stad.</p>
+        <ul>
+          <li>Eigen stadspagina en lanceringsmateriaal</li>
+          <li>Startweekend met onze spelleider</li>
+          <li>Boekingen via onze site gaan eerst naar jou</li>
+        </ul>
+        <p class="who">Past bij: ondernemers die willen starten, ook zonder ervaring in evenementen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pakketten">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Prijzen</p>
+      <h2>Eén keer instappen, daarna per spel</h2>
+      <p class="lead">Je betaalt één keer €5.950 voor het all-in startpakket. Daarna betaal je alleen voor wat je speelt: €20 per spelcode. Geen abonnement, geen omzetpercentage.</p>
+    </div>
+    <div class="incl" style="margin-top:0">
+      <div><b>€20 per spelcode</b><span>Eén code per groep van maximaal 6 personen. Een spel met 18 personen kost je dus €60 aan codes.</span></div>
+      <div><b>Voor alle spellen</b><span>Dezelfde prijs voor elk spel. Je koopt codes wanneer je ze nodig hebt.</span></div>
+      <div><b>Geen vaste lasten</b><span>Geen abonnement en geen omzetpercentage. Speel je een maand niet, dan betaal je niets.</span></div>
+    </div>
+
+    <div class="sec-head" style="margin:72px 0 24px">
+      <h3 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">All-in startpakket: €5.950</h3>
+      <p class="lead">Eenmalig, exclusief btw. Je krijgt het hele concept: alle spellen, het materiaal en iemand van ons die langskomt. Daarna kun je meteen marketing draaien en aan de slag.</p>
+    </div>
+    <div class="incl" style="margin-top:0">
+      <div><b>Exclusieve stad</b><span>Niemand anders draait onze spellen in jouw stad. Klanten die wij daar werven, gaan naar jou.</span></div>
+      <div><b>Alle 5 spellen met materiaal</b><span>Klaargezet voor jou: rugtassen voor The Hunt en De 100 (6 stuks, genoeg voor 36 spelers tegelijk), boekjes voor de Detective Game en een Escape Box.</span></div>
+      <div><b>Opleiding</b><span>Online Academie en een startweekend ter plaatse.</span></div>
+      <div><b>Onboarding</b><span>Je partneraccount, speelveld en draaiboek voor jouw stad.</span></div>
+      <div><b>Stadspagina en lancering</b><span>Een eigen pagina op ons platform en marketing voor je start.</span></div>
+      <div><b>Nieuwe spellen</b><span>De twee spellen in ontwikkeling kun je later toevoegen. Het hallenspel heeft een eigen kitprijs, omdat er meerdere boxen met 20 puzzels bij horen.</span></div>
+    </div>
+    <p class="note">Alle bedragen zijn exclusief btw. Het startpakket is all-in, inclusief het materiaal en het bezoek ter plaatse. Extra tassen, boekjes, escape boxen en onderdelen bestel je in de partnerwebshop.</p>
+  </div>
+</section>
+
+<section id="verdienen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Verdienen</p>
+      <h2>Wat houd je over?</h2>
+      <p class="lead">Je betaalt €20 per spelcode. De app telt elk spel, en de rest van de omzet is van jou. Reken het hieronder zelf uit voor The Hunt.</p>
+    </div>
+    <div class="earn">
+      <div class="rules">
+        <div class="rule"><span class="big num">€20</span><p><b>per spelcode</b>Eén code per groep van maximaal 6 personen. Een spel met 12 personen kost je dus €40 aan codes.</p></div>
+        <div class="rule"><span class="big num">€495</span><p><b>vaste prijs tot 20 personen</b>Daarboven €22,50 per extra persoon. Zo levert ook een kleine groep genoeg op om je spelleider en Hunters te betalen. Dit is onze adviesprijs exclusief btw; je bepaalt je prijs zelf.</p></div>
+        <div class="rule"><span class="big num">70%</span><p><b>van boekingen via onze site</b>Wij doen marketing voor jouw stad. Boekt een klant via ons, dan regelen wij de klant en de facturatie. Jij draait het spel en factureert ons 70% van het totale bedrag.</p></div>
+      </div>
+
+      <div class="calc" id="calc">
+        <h3>Rekenvoorbeeld</h3>
+        <div class="field">
+          <label for="games">Spellen per jaar <output id="games-out" for="games">40</output></label>
+          <input type="range" id="games" min="5" max="150" step="1" value="40">
+        </div>
+        <div class="field">
+          <span style="font-weight:600">Groepsgrootte per spel</span>
+          <div class="seg" role="group" aria-label="Groepsgrootte per spel" id="seg-g">
+            <button type="button" data-g="2" data-p="495" aria-pressed="false">12 pers.</button>
+            <button type="button" data-g="3" data-p="495" aria-pressed="true">18 pers.</button>
+            <button type="button" data-g="4" data-p="495" aria-pressed="false">20 pers.</button>
+            <button type="button" data-g="6" data-p="855" aria-pressed="false">36 pers.</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="price">Jouw prijs per spel <output id="price-out" for="price">€495</output></label>
+          <input type="range" id="price" min="350" max="900" step="5" value="495">
+        </div>
+        <div class="ledger" aria-live="polite">
+          <div><span>Omzet</span><span id="r-rev"></span></div>
+          <div><span id="r-lic-l"></span><span id="r-lic"></span></div>
+          <div><span>Directe kosten (€220 per spel)</span><span id="r-direct"></span></div>
+          <div><span>Eigen vaste kosten</span><span>−€4.000</span></div>
+          <div class="total"><span>Resultaat per jaar</span><span id="r-res"></span></div>
+        </div>
+        <p class="payback" id="r-pay"></p>
+        <p class="note">Voorbeeld, geen belofte. Directe kosten zijn een schatting: Hunters en spelleider €180, slijtage €20 en reis €20 per spel. Eigen uren en belasting zijn niet meegeteld. Onze eigen crew draaide vorig jaar 60 spellen van The Hunt, andere partners 40 tot 50. Boekingen via onze sites komen hier nog bovenop.</p>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin:72px 0 24px">
+      <h3 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Wat vraag je je klant?</h3>
+      <p class="lead">Dit is hoe wij zelf in Nederland prijzen: €495 vast tot 20 personen, daarboven €22,50 per extra persoon. Zo blijft ook een kleine groep de moeite waard en kun je je spelleider en Hunters altijd betalen.</p>
+    </div>
+    <div class="tbl-wrap prices">
+      <table>
+        <thead><tr><th scope="col">Groep</th><th scope="col">Prijs klant (excl. btw)</th><th scope="col">Teams</th><th scope="col">Spelcodes</th><th scope="col">Over na spelcodes</th></tr></thead>
+        <tbody><tr><th scope="row">8 personen</th><td>€495</td><td>2</td><td>€40</td><td class="strong">€455</td></tr><tr><th scope="row">12 personen</th><td>€495</td><td>2</td><td>€40</td><td class="strong">€455</td></tr><tr><th scope="row">20 personen</th><td>€495</td><td>4</td><td>€80</td><td class="strong">€415</td></tr><tr><th scope="row">24 personen</th><td>€585</td><td>4</td><td>€80</td><td class="strong">€505</td></tr><tr><th scope="row">30 personen</th><td>€720</td><td>5</td><td>€100</td><td class="strong">€620</td></tr><tr><th scope="row">36 personen</th><td>€855</td><td>6</td><td>€120</td><td class="strong">€735</td></tr><tr><th scope="row">50 personen</th><td>€1.170</td><td>9</td><td>€180</td><td class="strong">€990</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Dit zijn onze Nederlandse adviesprijzen. In andere landen liggen prijzen vaak anders; daar stellen we samen met jou een passende adviesprijs vast. Je bepaalt je prijs zelf. Wat overblijft na spelcodes gebruik je voor je spelleider, Hunters, reis en je eigen marge.</p>
+    <div class="sec-head" id="klanten" style="margin:72px 0 0;scroll-margin-top:80px">
+      <p class="eyebrow">Klanten via ons platform</p>
+      <h3 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Wij werven klanten voor jouw stad</h3>
+      <p class="lead">Je hoeft niet alles zelf te verkopen. Elke maand zoeken duizenden bedrijven naar teambuilding en een bedrijfsuitje in hun stad. Met ons platform zorgen we dat ze bij ons uitkomen, per land en per stad, en sturen we die aanvragen naar jou als partner in die stad. Komt er via ons een boeking binnen, dan regelen wij alles met de klant. Jij draait het spel en factureert ons 70% van het totale bedrag.</p>
+    </div>
+    <div class="split">
+      <div><p class="tag" style="font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blaze)">Wat wij doen</p>
+        <ul class="plain">
+          <li>Klanten werven in jouw stad via ons platform en Google</li>
+          <li>Klantcontact, offerte en planning</li>
+          <li>De klant factureren en het geld innen</li>
+          <li>De spelcodes voor dit spel betalen</li>
+        </ul></div>
+      <div><p class="tag" style="font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blaze)">Wat jij doet</p>
+        <ul class="plain">
+          <li>Het spel klaarzetten en draaien met je eigen team</li>
+          <li>Ons achteraf factureren: 70% van het totale bedrag</li>
+        </ul>
+        <p><span class="k num">€347</span></p><p><b>voor jou bij een boeking van €495</b>, zonder verkoopwerk en zonder spelcodes.</p></div>
+    </div>
+    <h3 style="margin-top:48px;font-size:1.4rem">Zo loopt zo'n boeking</h3>
+    <ol class="flow">
+      <li>Een klant boekt via onze site een spel in jouw stad.</li>
+      <li>Wij bieden het jou als eerste aan, met datum en groepsgrootte.</li>
+      <li>Je laat binnen 48 uur weten of je het speelt.</li>
+      <li>Je draait het spel en factureert ons 70%.</li>
+      <li>Kun je niet, dan zoeken wij een andere oplossing.</li>
+    </ol>
+    <p class="note">Buiten Nederland draaien we het om: daar factureer jij de klant en draag je zelf de btw af, en wij factureren jou 30% van het totale bedrag als doorverwijsvergoeding. Voor jou blijft het netto gelijk.</p>
+    <p class="note">Verkoop je zelf, dan zet je je eigen prijs en factureer je zelf. Je betaalt alleen €20 per groep aan spelcodes. De rest van de omzet is van jou.</p>
+  </div>
+</section>
+
+<section id="opleiding">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Opleiding en support</p>
+      <h2>Je staat er niet alleen voor</h2>
+      <p class="lead">Je eerste spellen speel je samen met ons. Daarna kun je met vragen altijd terecht bij ons operationele team.</p>
+    </div>
+    <div class="train">
+      <div><p class="meta">In het startpakket</p><h3>Academie online</h3><p>Alle modules om het spel te verkopen, voor te bereiden en te leiden. Nu in het Nederlands; Engels, Duits en Spaans volgen.</p></div>
+      <div><p class="meta">In het startpakket · 2 dagen</p><h3>Startweekend ter plaatse</h3><p>Een spelleider van ons komt naar jouw stad, traint je spelleiders en Hunters live en draait de eerste spellen met je mee.</p></div>
+      <div><p class="meta">€750 per dag + reis en verblijf</p><h3>Extra dag ter plaatse</h3><p>Voor bijscholing van nieuwe mensen, of om een groot evenement samen te draaien.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="marketing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Marketing</p>
+      <h2>Je start met kant-en-klaar materiaal</h2>
+      <p class="lead">Je hoeft niet zelf een merk te bouwen. Je krijgt het materiaal dat wij in Nederland gebruiken, aangepast aan jouw stad.</p>
+    </div>
+    <div class="incl" style="margin-top:0">
+      <div><b>Trailers</b><span>De officiële trailer van The Hunt voor je site en social media.</span></div>
+      <div><b>Foto's</b><span>Actiefoto's van echte spellen, vrij te gebruiken in je promotie.</span></div>
+      <div><b>Eigen stadspagina</b><span>Een pagina op ons platform voor jouw stad, waar klanten direct boeken.</span></div>
+      <div><b>Klantenwerving</b><span>Wij werven klanten in jouw stad en sturen aanvragen eerst naar jou.</span></div>
+      <div><b>Offerte- en planningssjablonen</b><span>Zodat je vanaf dag één professioneel offreert.</span></div>
+      <div><b>Lanceringsmateriaal</b><span>Teksten en beelden voor je eerste campagne en je opening.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stappen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Partner worden</p>
+      <h2>Van eerste gesprek tot eerste jacht</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Kennismaken</h3><p>Een gesprek over jou, je stad en de route die bij je past.</p></li>
+      <li><h3>Informatiepakket</h3><p>Je krijgt alle voorwaarden en cijfers op papier, met wettelijke bedenktijd voordat je tekent.</p></li>
+      <li><h3>Stad vastleggen</h3><p>We tekenen de licentieovereenkomst en jouw stad is exclusief van jou.</p></li>
+      <li><h3>Voorbereiden</h3><p>Je volgt de Academie. Wij maken je speelveld, draaiboek en stadspagina en sturen de tassen.</p></li>
+      <li><h3>Startweekend</h3><p>Onze spelleider traint je team ter plaatse en draait de eerste spellen mee.</p></li>
+      <li><h3>Live</h3><p>Je verkoopt zelf, en boekingen via onze sites komen er bovenop.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="afspraken">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Afspraken</p>
+      <h2>De spelregels voor partners</h2>
+      <p class="lead">Je draait onze spellen zelfstandig in je eigen stad, met een licentie, volgens ons draaiboek en ons merk. Dit zijn de belangrijkste afspraken.</p>
+    </div>
+    <ul class="terms">
+      <li>Jouw stad is exclusief: wij geven daar geen andere partner onze spellen.</li>
+      <li>Klanten die wij in jouw stad werven, bieden we eerst aan jou aan.</li>
+      <li>Elk spel loopt via de GameApp, ook bij eigen verkoop.</li>
+      <li>Je betaalt €20 per spelcode, één per groep van maximaal 6 personen.</li>
+      <li>Boekingen via Badass Games accepteer je binnen 48 uur of je geeft ze terug.</li>
+      <li>Spelleiders en Hunters worden opgeleid volgens ons draaiboek.</li>
+      <li>Je volgt de merkregels en noemt geen tv-programma's in je naam, logo of advertenties.</li>
+      <li>Je hebt een eigen bedrijfsaansprakelijkheidsverzekering en kiest veilige speelvelden.</li>
+      <li>Je biedt geen concurrerende outdoor-klopjachtspellen aan naast The Hunt.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="beurzen">
+  <div class="wrap fairs">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Op de beurs</p>
+      <h2>Spreek ons op een franchisebeurs</h2>
+      <p class="lead">We staan op franchisebeurzen in Nederland en daarbuiten. Kom langs voor een demo van de GameApp en reken ter plekke je eigen stad door.</p>
+    </div>
+    <div class="ticket">
+      <p class="when">Volgende beurs</p>
+      <h3>Data volgen binnenkort</h3>
+      <p>Wil je bericht als we in de buurt staan? Laat je gegevens achter, dan nodigen we je uit.</p>
+      <a class="btn" href="#contact" style="justify-self:start">Houd me op de hoogte</a>
+    </div>
+  </div>
+</section>
+
+<section id="vragen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Vragen</p>
+      <h2>Veelgestelde vragen</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Heb ik ervaring met evenementen nodig?</summary><p>Nee. Je krijgt de Academie, een startweekend met onze spelleider en kant-en-klaar marketingmateriaal. Heb je al een evenementenbureau, dan ben je wel sneller live.</p></details>
+      <details><summary>Wat kost een spel mij per groep?</summary><p>Een spelcode kost €20 exclusief btw, één per groep van maximaal 6 personen. Dat geldt voor alle spellen. Er is geen abonnement en geen omzetpercentage. Bij boekingen die via Badass Games binnenkomen betaal je geen spelcodes.</p></details>
+      <details><summary>Wat zit er in het startpakket van €5.950?</summary><p>Alles om te beginnen: alle 5 spellen met het materiaal dat erbij hoort (onder meer 6 rugtassen), de online Academie, een startweekend waarin iemand van ons langskomt, je speelveld, je stadspagina en het lanceringsmateriaal. Het bedrag is all-in, exclusief btw.</p></details>
+      <details><summary>Hoeveel mensen kan ik tegelijk laten spelen?</summary><p>Met de 6 rugtassen uit het startpakket 36 spelers tegelijk bij The Hunt. Voor grotere groepen bestel je extra tassen in de partnerwebshop.</p></details>
+      <details><summary>Wat kost verzending?</summary><p>Het startpakket is all-in. Voor latere bestellingen in de partnerwebshop rekenen we verzending apart per doos: binnen Nederland €10, naar België en Duitsland €20, naar de rest van Europa €40. Voor verre landen sturen we liever grotere bestellingen in één keer.</p></details>
+      <details><summary>Is mijn stad exclusief?</summary><p>Ja. In jouw stad geven we geen andere partner onze spellen. Klanten die wij daar via ons platform werven, gaan eerst naar jou.</p></details>
+      <details><summary>Mag Badass Games ook zelf in mijn stad verkopen?</summary><p>Ja, wij werven via ons platform klanten in jouw stad. Zo'n boeking krijg jij altijd als eerste aangeboden: wij regelen de klant en de facturatie, jij draait het spel en factureert ons 70% van het totale bedrag. Alleen als je nee zegt of niet binnen 48 uur reageert, zoeken we een andere oplossing.</p></details>
+      <details><summary>Kan ik ook buiten Nederland starten?</summary><p>Ja, we zoeken partners in Europa en daarbuiten. De spellen zijn te vertalen, zodat je ze in je eigen taal kunt draaien. De Academie is nu in het Nederlands; Engels, Duits en Spaans volgen. Op het startweekend traint onze spelleider in het Engels waar nodig.</p></details>
+      <details><summary>Is dit een franchise?</summary><p>Je werkt met een licentie: je gebruikt onze spellen, app en merk, en je blijft een zelfstandig bedrijf. Voordat je tekent krijg je een informatiepakket met alle voorwaarden en cijfers, en krijg je de tijd om het rustig te bekijken.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Contact</p>
+      <h2>Is jouw stad nog vrij?</h2>
+      <p class="lead">Vraag het informatiepakket aan. We nemen binnen twee werkdagen contact op voor een kennismaking.</p>
+      <p class="lead">Liever direct mailen? <span class="mail">franchise@badassgames.com</span></p>
+    </div>
+    <form id="lead" novalidate>
+      <label>Naam<input type="text" id="f-name" name="naam" autocomplete="name" required></label>
+      <label>Bedrijf (optioneel)<input type="text" id="f-company" name="bedrijf" autocomplete="organization"></label>
+      <label>E-mail<input type="email" id="f-email" name="email" autocomplete="email" required></label>
+      <label>Telefoon<input type="tel" id="f-phone" name="telefoon" autocomplete="tel"></label>
+      <label>Stad of regio<input type="text" id="f-city" name="stad" required></label>
+      <label>Ik ben
+        <select id="f-route" name="route">
+          <option value="A">Evenementenbureau (route A)</option>
+          <option value="B">Starter (route B)</option>
+          <option value="?">Weet ik nog niet</option>
+        </select>
+      </label>
+      <label class="full">Vraag of toelichting<textarea id="f-msg" name="bericht"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err full" id="f-err" hidden></p>
+      <div class="full"><button class="btn" type="submit">Verstuur aanvraag</button></div>
+      <div class="thanks" id="f-ok" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span class="brand" style="font-size:1.1rem">Badass Games</span>
+      <span>Alle bedragen exclusief btw. Bedragen en rekenvoorbeelden zijn indicatief; de definitieve voorwaarden staan in het informatiepakket.</span>
+    </div>
+    <p>The Hunt is een eigen spel van Badass Games en is niet verbonden aan een tv-programma. © <span id="yr">2026</span> Badass Games</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var eur = function(n){ var s = Math.round(Math.abs(n)).toLocaleString('nl-NL'); return (n<0?'−':'')+'€'+s; };
+
+  // Rekenvoorbeeld
+  var g = document.getElementById('games'), p = document.getElementById('price'), groups = 3;
+  function calc(){
+    var games = +g.value, price = +p.value;
+    var codes = games*groups, codeCost = codes*20, rev = games*price, direct = games*220;
+    var res = rev - codeCost - direct - 4000;
+    document.getElementById('games-out').textContent = games;
+    document.getElementById('price-out').textContent = eur(price);
+    document.getElementById('r-rev').textContent = eur(rev);
+    document.getElementById('r-lic-l').textContent = 'Spelcodes ('+codes+' × €20)';
+    document.getElementById('r-lic').textContent = eur(-codeCost);
+    document.getElementById('r-direct').textContent = eur(-direct);
+    document.getElementById('r-res').textContent = eur(res);
+    var pay = document.getElementById('r-pay');
+    if(res > 0){
+      pay.textContent = 'Startpakket van €5.950 terugverdiend in ± '+Math.ceil(5950/(res/12))+' maanden.';
+    } else {
+      pay.textContent = 'Bij dit aantal spellen verdien je het startpakket niet terug. Probeer meer spellen of een hogere prijs.';
+    }
+  }
+  g.addEventListener('input', calc); p.addEventListener('input', calc);
+  document.querySelectorAll('#seg-g button').forEach(function(b){
+    b.addEventListener('click', function(){
+      groups = +b.dataset.g; p.value = b.dataset.p;
+      document.querySelectorAll('#seg-g button').forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+      calc();
+    });
+  });
+  calc();
+
+  // Contactformulier -> Google Sheet + e-mail via Google Apps Script.
+  // Plak hier de Web-app-URL van het script (zie google-apps-script.gs). Leeg = niet aangesloten.
+  var FORM_ENDPOINT = '';
+  var form = document.getElementById('lead');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('f-err'), ok = document.getElementById('f-ok'), btn = form.querySelector('button[type=submit]');
+    var name = form.naam.value.trim(), email = form.email.value.trim(), city = form.stad.value.trim();
+    var missing = [];
+    if(!name) missing.push('je naam');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push('een geldig e-mailadres');
+    if(!city) missing.push('je stad of regio');
+    if(missing.length){ err.textContent = 'Vul nog in: '+missing.join(', ')+'.'; err.hidden = false; ok.hidden = true; return; }
+    err.hidden = true;
+    function done(msg){ ok.innerHTML = ''; var t = document.createElement('p'); t.innerHTML = msg; ok.appendChild(t); ok.hidden = false; }
+    var safe = name.replace(/[<>&]/g,'');
+    if(form.website.value){ return; } // spamval
+    if(!FORM_ENDPOINT){
+      done('<b>Bedankt, '+safe+'.</b> Dit formulier is nog niet aangesloten, dus je aanvraag is niet verstuurd. Mail je gegevens voorlopig naar <span class="mail">franchise@badassgames.com</span>.');
+      return;
+    }
+    var data = new URLSearchParams();
+    ['naam','bedrijf','email','telefoon','stad','route','bericht'].forEach(function(k){ data.append(k, form[k].value.trim()); });
+    data.append('bron', location.hostname || 'badassgames.com');
+    btn.disabled = true; btn.textContent = 'Versturen…';
+    fetch(FORM_ENDPOINT, {method:'POST', mode:'no-cors', body:data})
+      .then(function(){ form.reset(); done('<b>Bedankt, '+safe+'.</b> We hebben je aanvraag ontvangen en nemen binnen twee werkdagen contact met je op.'); })
+      .catch(function(){ done('Versturen lukte niet. Probeer het later opnieuw of mail naar <span class="mail">franchise@badassgames.com</span>.'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Verstuur aanvraag'; });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Kaart met contourlijnen, teams en Hunters
+  var cv = document.getElementById('mapc'), ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1;
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function size(){ var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio||1,2); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  var hills = [[.3,.35,1],[.72,.62,.8],[.5,.85,.6]];
+  function rnd(i){ var x = Math.sin(i*127.1)*43758.5; return x-Math.floor(x); }
+  var teams = [], hunters = [];
+  for(var i=0;i<6;i++) teams.push({x:.15+rnd(i)*.7,y:.18+rnd(i+9)*.62,a:rnd(i+3)*6.28,s:.0006+rnd(i+5)*.0006,trail:[]});
+  for(var j=0;j<4;j++) hunters.push({x:.1+rnd(j+20)*.8,y:.2+rnd(j+30)*.6,t:j%6});
+  function draw(time){
+    var contour = css('--contour'), line = css('--line'), forest = css('--forest'), blaze = css('--blaze'), card = css('--card');
+    ctx.fillStyle = card; ctx.fillRect(0,0,W,H);
+    // straten-raster
+    ctx.strokeStyle = line; ctx.lineWidth = 1;
+    for(var x=0;x<W;x+=46){ ctx.beginPath(); ctx.moveTo(x+((x/46)%3)*4,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for(var y=0;y<H;y+=46){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y+8); ctx.stroke(); }
+    // contourlijnen
+    ctx.strokeStyle = contour; ctx.lineWidth = 1.4;
+    hills.forEach(function(h,hi){
+      for(var k=1;k<9;k++){
+        ctx.beginPath();
+        for(var a=0;a<=64;a++){
+          var t=a/64*Math.PI*2, r=k*Math.min(W,H)*.045*h[2]*(1+.18*Math.sin(t*3+hi+k*.4)+.08*Math.sin(t*5+k));
+          var px=h[0]*W+Math.cos(t)*r*1.25, py=h[1]*H+Math.sin(t)*r;
+          a?ctx.lineTo(px,py):ctx.moveTo(px,py);
+        }
+        ctx.closePath(); ctx.stroke();
+      }
+    });
+    // rivier
+    ctx.strokeStyle = contour; ctx.lineWidth = 10; ctx.beginPath();
+    for(var q=0;q<=40;q++){ var qx=q/40*W, qy=H*.55+Math.sin(q/6)*H*.06; q?ctx.lineTo(qx,qy):ctx.moveTo(qx,qy); }
+    ctx.stroke();
+    // teams
+    teams.forEach(function(tm,ti){
+      if(!reduce){
+        tm.a += Math.sin(time/1500+ti)*.03; tm.x += Math.cos(tm.a)*tm.s; tm.y += Math.sin(tm.a)*tm.s;
+        if(tm.x<.08||tm.x>.92) tm.a = Math.PI-tm.a; if(tm.y<.14||tm.y>.86) tm.a = -tm.a;
+        tm.x=Math.min(.92,Math.max(.08,tm.x)); tm.y=Math.min(.86,Math.max(.14,tm.y));
+        if(Math.round(time/120)%2===0){ tm.trail.push([tm.x,tm.y]); if(tm.trail.length>40) tm.trail.shift(); }
+      }
+      ctx.strokeStyle = forest; ctx.globalAlpha=.35; ctx.lineWidth=1.5; ctx.setLineDash([3,4]); ctx.beginPath();
+      tm.trail.forEach(function(pt,pi){ pi?ctx.lineTo(pt[0]*W,pt[1]*H):ctx.moveTo(pt[0]*W,pt[1]*H); }); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+      ctx.fillStyle = forest; ctx.beginPath(); ctx.arc(tm.x*W,tm.y*H,5.5,0,7); ctx.fill();
+    });
+    // hunters
+    hunters.forEach(function(hn){
+      var tg = teams[hn.t];
+      if(!reduce){ hn.x += (tg.x-hn.x)*.0035; hn.y += (tg.y-hn.y)*.0035; }
+      var pulse = reduce ? .5 : (time/1400 + hn.t*.3)%1;
+      ctx.strokeStyle = blaze; ctx.globalAlpha = 1-pulse; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(hn.x*W,hn.y*H,6+pulse*26,0,7); ctx.stroke(); ctx.globalAlpha=1;
+      ctx.fillStyle = blaze; ctx.beginPath(); ctx.arc(hn.x*W,hn.y*H,6,0,7); ctx.fill();
+    });
+  }
+  var start = Date.now(), secs = 72*60+40;
+  function loop(t){ draw(t||0); if(!reduce) requestAnimationFrame(loop); }
+  size(); loop(0);
+  window.addEventListener('resize', function(){ size(); if(reduce) draw(0); });
+  if(window.matchMedia){ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if(reduce) draw(0); }); }
+  if(!reduce){
+    setInterval(function(){
+      var s = Math.max(0, secs - Math.floor((Date.now()-start)/1000));
+      var hh=Math.floor(s/3600), mm=Math.floor(s%3600/60), ss=s%60;
+      document.getElementById('clock').textContent = [hh,mm,ss].map(function(v){return String(v).padStart(2,'0');}).join(':');
+    }, 1000);
+  }
+})();
+</script>
+</body>
+</html>
