@@ -605,7 +605,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <p class="eyebrow">Contact</p>
       <h2>Is jouw stad nog vrij?</h2>
       <p class="lead">Vraag het informatiepakket aan. We nemen binnen twee werkdagen contact op voor een kennismaking.</p>
-      <p class="lead">Liever direct mailen? <span class="mail">franchise@badassgames.com</span></p>
+      <p class="lead">Liever direct mailen? <span class="mail">frans@badassgames.nl</span></p>
     </div>
     <form id="lead" novalidate>
       <label>Naam<input type="text" id="f-name" name="naam" autocomplete="name" required></label>
@@ -692,7 +692,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
     var safe = name.replace(/[<>&]/g,'');
     if(form.website.value){ return; } // spamval
     if(!FORM_ENDPOINT){
-      done('<b>Bedankt, '+safe+'.</b> Dit formulier is nog niet aangesloten, dus je aanvraag is niet verstuurd. Mail je gegevens voorlopig naar <span class="mail">franchise@badassgames.com</span>.');
+      done('<b>Bedankt, '+safe+'.</b> Dit formulier is nog niet aangesloten, dus je aanvraag is niet verstuurd. Mail je gegevens voorlopig naar <span class="mail">frans@badassgames.nl</span>.');
       return;
     }
     var data = new URLSearchParams();
@@ -701,7 +701,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
     btn.disabled = true; btn.textContent = 'Versturen…';
     fetch(FORM_ENDPOINT, {method:'POST', mode:'no-cors', body:data})
       .then(function(){ form.reset(); done('<b>Bedankt, '+safe+'.</b> We hebben je aanvraag ontvangen en nemen binnen twee werkdagen contact met je op.'); })
-      .catch(function(){ done('Versturen lukte niet. Probeer het later opnieuw of mail naar <span class="mail">franchise@badassgames.com</span>.'); })
+      .catch(function(){ done('Versturen lukte niet. Probeer het later opnieuw of mail naar <span class="mail">frans@badassgames.nl</span>.'); })
       .finally(function(){ btn.disabled = false; btn.textContent = 'Verstuur aanvraag'; });
   });
 
